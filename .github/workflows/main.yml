@@ -1,0 +1,23 @@
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram.ext import Application, CommandHandler, ContextTypes
+
+BOT_TOKEN = "8231119038:AAEU3_FfjkaeDAoyYR90qFp3VHDWbnbdUF8"
+
+AFFILIATE_URL = "https://mcwwin88.com/?refcode=vioPe4"
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    keyboard = [
+        [InlineKeyboardButton("🎮 Open Offer", url=AFFILIATE_URL)]
+    ]
+    reply_markup = InlineKeyboardMarkup(keyboard)
+
+    await update.message.reply_text(
+        "🎉 Welcome to WinAllTime661Bot!\n\nClick the button below to continue.",
+        reply_markup=reply_markup
+    )
+
+app = Application.builder().token(BOT_TOKEN).build()
+app.add_handler(CommandHandler("start", start))
+
+print("Bot is running...")
+app.run_polling()
